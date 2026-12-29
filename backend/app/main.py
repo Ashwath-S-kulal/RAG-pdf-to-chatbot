@@ -40,6 +40,7 @@ SESSION_HTTPS_ONLY = (
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
     yield
+    
 
 
 # 3. Creating the FastAPI application
