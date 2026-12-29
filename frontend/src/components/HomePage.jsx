@@ -29,21 +29,21 @@ const pipelineSteps = [
     title: 'Chunk with overlap',
     detail: '1,000 chars · 200 overlap',
     description:
-      'RecursiveCharacterTextSplitter breaks long text into overlapping chunks along paragraphs, lines, and sentences so context is never cut in half.',
+      'A lightweight native Python splitter breaks long text into overlapping chunks along paragraphs, lines, and sentences so context is never cut in half.',
   },
   {
     number: '04',
     title: 'Embed & index privately',
-    detail: 'all-MiniLM-L6-v2 · ChromaDB',
+    detail: 'gemini-embedding-001 · Supabase',
     description:
-      'Normalized vector embeddings are stored in ChromaDB alongside user_id, document_id, filename, and page metadata for isolated retrieval.',
+      'Normalized 768-dim Gemini embeddings are stored in Supabase pgvector alongside user_id, document_id, filename, and page metadata for isolated retrieval.',
   },
   {
     number: '05',
     title: 'Retrieve, answer & cite',
-    detail: 'Top 5 chunks · Groq LLM',
+    detail: 'Top 5 chunks · Groq API',
     description:
-      'Each question runs a user-filtered semantic search. The LLM answers strictly from retrieved text and returns only the exact sources it actually used.',
+      'Each question runs a user-filtered semantic search. Groq answers strictly from retrieved text and returns only the exact sources it actually used.',
   },
 ]
 
@@ -65,11 +65,11 @@ const techStack = [
   },
   {
     title: 'RAG Engine',
-    items: ['LangChain', 'PyMuPDF & python-docx', 'all-MiniLM-L6-v2', 'ChromaDB vectors'],
+    items: ['PyMuPDF & python-docx', 'Native Python chunking', 'gemini-embedding-001', 'Supabase pgvector'],
   },
   {
     title: 'AI & Storage',
-    items: ['Groq LLM inference', 'Verified source parsing', 'Saved chat history', 'Cloudinary avatars'],
+    items: ['Groq API (REST)', 'Verified source parsing', 'Saved chat history', 'Cloudinary avatars'],
   },
 ]
 
@@ -111,7 +111,7 @@ const faqs = [
   },
   {
     q: 'Can I delete my documents and chat history?',
-    a: 'Yes. Deleting a document removes its vector chunks from ChromaDB immediately, and deleting a conversation permanently removes that chat thread from your saved history.',
+    a: 'Yes. Deleting a document removes its vector chunks from Supabase pgvector immediately, and deleting a conversation permanently removes that chat thread from your saved history.',
   },
 ]
 
