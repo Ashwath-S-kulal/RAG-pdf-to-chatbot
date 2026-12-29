@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://rag-pdf-to-chatbot.onrender.com/:path*"
+      "destination": "https://ragflow-backend-theta.vercel.app/:path*"
     },
     {
       "source": "/(.*)",
