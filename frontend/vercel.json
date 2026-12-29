@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://fastapi-authentication-backend.vercel.app/:path*"
+      "destination": "https://rag-pdf-to-chatbot.onrender.com/:path*"
     },
     {
       "source": "/(.*)",
