@@ -11,8 +11,8 @@ from dotenv import load_dotenv
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_chroma import Chroma
 from langchain_groq import ChatGroq
+from supabase import Client, create_client
 
 load_dotenv()
 
@@ -35,6 +35,14 @@ class RAGService:
 
     def __init__(self):
 
+        supabase_url = os.getenv("SUPABASE_URL")
+        supabase_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+
+        if not supabase_url or not supabase_key:
+            raise ValueError(
+                "SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set."
+            )
+
         self.embeddings = HuggingFaceEmbeddings(
             model_name=os.getenv(
                 "EMBEDDING_MODEL",
@@ -44,13 +52,14 @@ class RAGService:
             encode_kwargs={"normalize_embeddings": True}
         )
 
-        self.vector_store = Chroma(
-            collection_name="user_knowledge",
-            embedding_function=self.embeddings,
-            persist_directory=os.getenv(
-                "CHROMA_DB_PATH",
-                "./chroma_db"
-            )
+        self.supabase: Client = create_client(
+            supabase_url,
+            supabase_key
+        )
+        self.documents_table = os.getenv("SUPABASE_TABLE", "documents")
+        self.match_function = os.getenv(
+            "SUPABASE_MATCH_FUNCTION",
+            "match_documents"
         )
 
         self.llm = ChatGroq(
@@ -151,22 +160,28 @@ class RAGService:
 
         chunks = self.text_splitter.split_documents(documents)
 
-        ids = []
-        for index, chunk in enumerate(chunks):
+        texts = [chunk.page_content for chunk in chunks]
+        vectors = self.embeddings.embed_documents(texts)
 
+        rows = []
+        for index, (chunk, vector) in enumerate(zip(chunks, vectors)):
             chunk.metadata.update({
                 "user_id": str(user_id),
                 "document_id": document_id,
                 "filename": filename,
                 "chunk_index": index
             })
+            rows.append({
+                "content": chunk.page_content,
+                "metadata": chunk.metadata,
+                "embedding": vector,
+            })
 
-            ids.append(f"{document_id}_{index}")
-
-        self.vector_store.add_documents(
-            documents=chunks,
-            ids=ids
-        )
+        batch_size = 100
+        for start in range(0, len(rows), batch_size):
+            self.supabase.table(self.documents_table).insert(
+                rows[start:start + batch_size]
+            ).execute()
 
         return {
             "document_id": document_id,
@@ -197,13 +212,24 @@ ANSWER:
                 "sources": []
             }
 
-        retrieved_docs = self.vector_store.similarity_search(
-            query=question,
-            k=5,
-            filter={
-                "user_id": str(user_id)
-            }
-        )
+        query_embedding = self.embeddings.embed_query(question)
+
+        rpc_response = self.supabase.rpc(
+            self.match_function,
+            {
+                "query_embedding": query_embedding,
+                "match_count": 5,
+                "filter_user_id": str(user_id),
+            },
+        ).execute()
+
+        retrieved_docs = [
+            Document(
+                page_content=row["content"],
+                metadata=row["metadata"] or {},
+            )
+            for row in (rpc_response.data or [])
+        ]
 
         if not retrieved_docs:
             return {
@@ -303,21 +329,57 @@ ANSWER:
         return answer, sources
 
     # -------------------------------
+    # List user's uploaded documents
+    # -------------------------------
+
+    def get_documents(self, user_id):
+
+        documents = {}
+        page_size = 1000
+        start = 0
+
+        while True:
+            response = (
+                self.supabase.table(self.documents_table)
+                .select("metadata")
+                .eq("metadata->>user_id", str(user_id))
+                .range(start, start + page_size - 1)
+                .execute()
+            )
+            rows = response.data or []
+
+            for row in rows:
+                metadata = row.get("metadata") or {}
+                document_id = metadata.get("document_id")
+                filename = metadata.get("filename")
+                if document_id and document_id not in documents:
+                    documents[document_id] = {
+                        "document_id": document_id,
+                        "filename": filename,
+                    }
+
+            if len(rows) < page_size:
+                break
+
+            start += page_size
+
+        return list(documents.values())
+
+    # -------------------------------
     # Delete one uploaded document
     # -------------------------------
 
     def delete_document(self, document_id, user_id):
 
-        self.vector_store.delete(
-            where={
-                "$and": [
-                    {"user_id": str(user_id)},
-                    {"document_id": str(document_id)}
-                ]
-            }
+        response = (
+            self.supabase.table(self.documents_table)
+            .delete()
+            .eq("metadata->>user_id", str(user_id))
+            .eq("metadata->>document_id", str(document_id))
+            .execute()
         )
 
-        return True
+        return bool(response.data)
 
 
 rag_service = RAGService()

@@ -13,11 +13,10 @@ python-multipart
 langchain
 langchain-core
 langchain-text-splitters
-langchain-chroma
 langchain-huggingface
 langchain-groq
 
-chromadb
+supabase
 sentence-transformers
 pymupdf
 python-docx

@@ -123,7 +123,8 @@ async def upload_document(
             detail=str(e)
         )
 
-    except Exception as e:
+    except Exception:
+        logger.exception("Document processing failed")
 
         raise HTTPException(
             status_code=500,
@@ -255,27 +256,13 @@ async def get_documents(
     current_user=Depends(get_authenticated_user)
 ):
 
-    result = await run_in_threadpool(
-        rag_service.vector_store.get,
-        where={"user_id": str(current_user.id)},
-        include=["metadatas"]
+    documents = await run_in_threadpool(
+        rag_service.get_documents,
+        current_user.id
     )
 
-    documents = {}
-
-    for metadata in result["metadatas"]:
-
-        document_id = metadata["document_id"]
-
-        if document_id not in documents:
-
-            documents[document_id] = {
-                "document_id": document_id,
-                "filename": metadata["filename"]
-            }
-
     return {
-        "documents": list(documents.values())
+        "documents": documents
     }
 
 
@@ -289,29 +276,17 @@ async def delete_document(
     current_user=Depends(get_authenticated_user)
 ):
 
-    existing = await run_in_threadpool(
-        rag_service.vector_store.get,
-        where={
-            "$and": [
-                {"user_id": str(current_user.id)},
-                {"document_id": document_id}
-            ]
-        },
-        include=["metadatas"]
-    )
-
-    if not existing["ids"]:
-
-        raise HTTPException(
-            status_code=404,
-            detail="Document not found"
-        )
-
-    await run_in_threadpool(
+    deleted = await run_in_threadpool(
         rag_service.delete_document,
         document_id,
         current_user.id
     )
+
+    if not deleted:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found"
+        )
 
     return {
         "message": "Document deleted successfully"
