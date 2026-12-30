@@ -533,7 +533,7 @@ function Chatbot({ user }) {
         >
           <aside
             id="chat-history-panel"
-            className={`${isHistoryOpen ? 'flex' : 'hidden'} min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900`}
+            className={`${isHistoryOpen ? 'flex' : 'hidden'} min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-white/2`}
           >
             <div className="flex min-h-12 items-center justify-between gap-2 border-b border-zinc-200 px-3 short-mobile:min-h-8.5 dark:border-zinc-700">
               <h2 className="text-[11px] font-semibold text-zinc-900 dark:text-zinc-50">History</h2>
@@ -668,7 +668,7 @@ function Chatbot({ user }) {
             </div>
           </aside>
 
-          <section className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
+          <section className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-white/2">
             <div className="flex min-h-13 items-center justify-between gap-2.5 border-b border-zinc-200 px-2.5 py-2 sm:px-3.5 dark:border-zinc-700">
               <div>
                 <h2 className="m-0 text-xs font-semibold text-zinc-900 dark:text-zinc-50">
@@ -772,10 +772,10 @@ function Chatbot({ user }) {
                       </svg>
                     </span>
                   )}
-                  <div className={`max-w-[94%] rounded-xl border border-zinc-200 px-3 py-2.5 text-[13px] leading-relaxed text-zinc-900 sm:max-w-[min(90%,760px)] sm:px-4 sm:py-3 dark:border-zinc-700 dark:text-zinc-50 ${
+                  <div className={`max-w-[94%] rounded-xl border border-zinc-200 px-3 py-2.5 text-[13px] leading-relaxed text-zinc-900 sm:max-w-[min(90%,760px)] sm:px-4 sm:py-3 dark:border-zinc-800 dark:text-zinc-50 ${
                     message.role === 'user'
                       ? 'whitespace-pre-wrap rounded-tr-sm bg-white dark:bg-zinc-900'
-                      : 'rounded-tl-sm bg-zinc-100 dark:bg-zinc-800'
+                      : 'rounded-tl-sm bg-zinc-100 dark:bg-zinc-900'
                   }`}>
                     {message.role === 'user'
                       ? message.content
@@ -869,11 +869,11 @@ function Chatbot({ user }) {
               )}
             </div>
 
-            <form onSubmit={handleSubmit} className="flex-none border-t border-zinc-200 px-3 pt-2.5 pb-2 dark:border-zinc-700">
+            <form onSubmit={handleSubmit} className="flex-none border-t border-zinc-200 px-3 pt-2.5 pb-2 dark:border-zinc-800">
               <label htmlFor="rag-question" className="sr-only">
                 Ask a question about your documents
               </label>
-              <div className="flex items-end gap-2 rounded-lg border border-zinc-300 bg-white p-1.5 transition-colors focus-within:border-zinc-900 dark:border-zinc-600 dark:bg-zinc-900 dark:focus-within:border-zinc-50">
+              <div className="flex items-end gap-2 rounded-lg border border-zinc-300 bg-white p-1.5 transition-colors focus-within:border-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:focus-within:border-zinc-50">
                 <textarea
                   id="rag-question"
                   rows={2}
@@ -910,7 +910,7 @@ function Chatbot({ user }) {
             </form>
           </section>
 
-          <aside className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white md:col-span-full lg:col-auto dark:border-zinc-700 dark:bg-zinc-900">
+          <aside className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white md:col-span-full lg:col-auto dark:border-zinc-800 dark:bg-white/2">
             <div className="flex min-h-9.5 items-center justify-between gap-2 border-b border-zinc-200 px-3 md:min-h-10 lg:min-h-12 short-mobile:min-h-8.5 dark:border-zinc-700">
               <div>
                 <h2 className="text-[11px] font-semibold text-zinc-900 dark:text-zinc-50">Your documents</h2>
@@ -986,7 +986,7 @@ function Chatbot({ user }) {
                   {documents.map((document) => (
                     <li
                       key={document.document_id}
-                      className="flex min-w-48 gap-2 rounded-lg border border-zinc-200 bg-white p-2 hover:border-zinc-300 md:min-w-0 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-zinc-600"
+                      className="flex min-w-48 gap-2 rounded-lg border border-zinc-200 bg-white p-2 hover:border-zinc-300 md:min-w-0 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-600"
                     >
                       <span className="grid h-6.5 w-6.5 shrink-0 place-items-center rounded-md bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-50">
                         <svg
@@ -1001,14 +1001,14 @@ function Chatbot({ user }) {
                         </svg>
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className={`break-words text-[11px] font-semibold ${textPrimary}`}>
+                        <p className={`wrap-break-word text-[11px] font-semibold ${textPrimary}`}>
                           {document.filename}
                         </p>
                         <button
                           type="button"
                           onClick={() => handleDelete(document)}
                           disabled={deletingDocumentId !== null}
-                          className="mt-1 text-[10px] font-semibold text-red-800 hover:opacity-80 focus:outline-none focus-visible:underline disabled:cursor-wait disabled:opacity-60 dark:text-red-200"
+                          className="mt-1 text-[10px] font-semibold text-red-800 hover:opacity-80 focus:outline-none focus-visible:underline disabled:cursor-wait disabled:opacity-60 dark:text-red-400"
                         >
                           {deletingDocumentId === document.document_id ? (
                             <span className={loadingInline}>

@@ -4,16 +4,16 @@ export const actionPrimary =
   'inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-800 px-3 text-xs font-semibold leading-none text-zinc-50 no-underline transition hover:border-zinc-950 hover:bg-zinc-950 dark:border-zinc-50 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:border-zinc-200 dark:hover:bg-zinc-200'
 
 export const actionSecondary =
-  'inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-3 text-xs font-semibold leading-none text-zinc-900 no-underline transition hover:-translate-y-px hover:border-zinc-400 hover:bg-zinc-100 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:border-zinc-500 dark:hover:bg-zinc-800'
+  'inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-3 text-xs font-semibold leading-none text-zinc-900 no-underline transition hover:-translate-y-px hover:border-zinc-400 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:border-zinc-900 dark:hover:bg-zinc-800'
 
 export const actionQuiet =
   'inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-transparent bg-transparent px-3 text-xs font-semibold leading-none text-zinc-700 no-underline transition-colors hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800'
 
 export const surfaceCard =
-  'rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:shadow-lg'
+  'rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-0 dark:bg-white/2 dark:shadow-lg'
 
 export const surfaceInset =
-  'rounded-lg border border-zinc-200 bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800'
+  'rounded-lg border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-white/2'
 
 export const textPrimary = 'text-zinc-900 dark:text-zinc-50'
 export const textMuted = 'text-zinc-500 dark:text-zinc-400'

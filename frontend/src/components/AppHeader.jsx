@@ -47,7 +47,7 @@ function AppHeader() {
           : ''
   const headerClass = isAuth
     ? 'static border-0 bg-transparent'
-    : 'sticky top-0 z-20 border-b border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950'
+    : 'sticky top-0 z-20 border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950'
   const innerClass = showWorkspaceHeader
     ? `mx-auto flex min-h-12 w-full items-center gap-2 px-2.5 sm:min-h-14 sm:gap-4 sm:px-4 ${
         isWorkspace ? '' : 'max-w-7xl'

@@ -188,7 +188,7 @@ function ProfilePage({
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-[0.7fr_1.3fr]">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-[0.7fr_1.3fr] ">
           <section className={`${surfaceCard} p-4.5`}>
             <div className={eyebrow}>Your account</div>
             <div className="mt-4 flex items-center gap-4">
@@ -236,7 +236,7 @@ function ProfilePage({
             </div>
 
             <div className={`${surfaceInset} mt-5 flex items-start gap-3 p-3`}>
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-zinc-200 bg-zinc-100 text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-50">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-zinc-200 bg-zinc-100 text-zinc-800 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-50">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-4 w-4">
                   <path d="M10 2.5 3.5 5v4.7c0 3.7 2.6 6.4 6.5 7.8 3.9-1.4 6.5-4.1 6.5-7.8V5L10 2.5Z" />
                   <path d="m7.2 10 1.8 1.8 3.8-4" />
@@ -392,7 +392,7 @@ function ProfilePage({
               </form>
             ) : (
               <dl className="mt-2">
-                <div className="border-b border-zinc-200 py-3 last:border-0 dark:border-zinc-700">
+                <div className="border-b border-zinc-200 py-3 last:border-0 dark:border-zinc-800">
                   <dt className={`text-[10px] font-semibold ${textMuted}`}>Full name</dt>
                   <dd className="mt-1 text-xs font-semibold text-zinc-900 dark:text-zinc-50">{user.full_name}</dd>
                 </div>

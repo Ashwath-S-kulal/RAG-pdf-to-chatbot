@@ -198,7 +198,7 @@ function HomePage({
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-xl rounded-2xl border border-zinc-300/70 bg-white/55 p-2 shadow-lg sm:p-3 md:max-w-none dark:border-zinc-600/70 dark:bg-zinc-900/55" aria-label="Example document chat">
+            <div className="relative mx-auto w-full max-w-xl rounded-2xl border border-zinc-300/70 bg-white/55 p-2 shadow-lg sm:p-3 md:max-w-none dark:border-zinc-800/70 dark:bg-zinc-900/55" aria-label="Example document chat">
               <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:shadow-lg">
                 <div className="flex h-10.5 items-center justify-between border-b border-zinc-200 px-3.5 dark:border-zinc-700">
                   <div className="flex gap-1.5" aria-hidden="true">
@@ -284,7 +284,7 @@ function HomePage({
             {specs.map((item) => (
               <div
                 key={item.label}
-                className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900"
+                className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-0 dark:bg-white/2"
               >
                 <div className={eyebrow}>{item.label}</div>
                 <div className="mt-1.5 text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
@@ -313,7 +313,7 @@ function HomePage({
           <div id="features" className="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-5">
             {pipelineSteps.map((step) => (
               <article
-                className="flex flex-col rounded-xl border border-zinc-200 bg-white p-4 transition hover:border-zinc-300 hover:shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-zinc-600 dark:hover:shadow-lg"
+                className="flex flex-col rounded-xl border border-zinc-200 bg-white p-4 transition hover:border-zinc-300 hover:shadow-sm dark:border-0 dark:bg-white/2 dark:hover:border-zinc-600 dark:hover:shadow-lg"
                 key={step.number}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -349,7 +349,7 @@ function HomePage({
                 {safeguards.map((item) => (
                   <article
                     key={item.title}
-                    className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900"
+                    className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-0 dark:bg-white/2"
                   >
                     <h3 className="text-[13px] font-semibold text-zinc-900 dark:text-zinc-50">
                       {item.title}
@@ -362,7 +362,7 @@ function HomePage({
               </div>
             </div>
 
-            <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-700 dark:bg-zinc-900">
+            <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-0 dark:bg-zinc-950">
               <span className={eyebrow}>System architecture</span>
               <h3 className="mt-2 text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
                 Under the hood
@@ -370,13 +370,13 @@ function HomePage({
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
                 The actual stack powering ingestion, retrieval, auth, and chat.
               </p>
-              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 ">
                 {techStack.map((group) => (
                   <div
                     key={group.title}
-                    className={`${surfaceInset} p-3`}
+                    className={`${surfaceInset} p-3 dark:bg-white/2 border-0`}
                   >
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200   ">
                       {group.title}
                     </div>
                     <ul className="mt-2 space-y-1 text-[11px] text-zinc-600 dark:text-zinc-300">
@@ -394,34 +394,9 @@ function HomePage({
           </div>
         </section>
 
-        <section className="mx-auto w-[calc(100%-30px)] max-w-7xl pb-12 sm:w-[calc(100%-40px)] sm:pb-16">
-          <div className="mb-6">
-            <span className={eyebrow}>Common questions</span>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
-              How it behaves in practice.
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-            {faqs.map((item) => (
-              <details
-                key={item.q}
-                className="group rounded-xl border border-zinc-200 bg-white p-4 open:border-zinc-300 dark:border-zinc-700 dark:bg-zinc-900 dark:open:border-zinc-600"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[13px] font-semibold text-zinc-900 dark:text-zinc-50">
-                  <span>{item.q}</span>
-                  <span className="shrink-0 text-zinc-400 transition group-open:rotate-45 dark:text-zinc-500" aria-hidden="true">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-2.5 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-                  {item.a}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+   
 
-        <section className="mx-auto mb-10 w-[calc(100%-30px)] max-w-7xl overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 p-5 text-zinc-900 sm:mb-14 sm:w-[calc(100%-40px)] sm:p-8 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-50">
+        <section className="mx-auto mb-10 w-[calc(100%-30px)] max-w-7xl overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 p-5 text-zinc-900 sm:mb-14 sm:w-[calc(100%-40px)] sm:p-8 dark:border-0 dark:bg-white/2 dark:text-zinc-50">
           <h2 className="m-0 max-w-xl text-2xl font-bold leading-tight tracking-tight sm:text-3xl">Your next useful answer is already in your files.</h2>
           <p className="mt-3 mb-5 max-w-lg text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
             Bring your notes, reports, and reference documents together in one
